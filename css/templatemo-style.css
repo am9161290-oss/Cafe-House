@@ -150,6 +150,51 @@ COLOR CODES
 /* end Preloader */
 
 body { overflow-x: hidden; }
+
+/* Cinematic beverage visual: a lightweight video-like hero using the generated still. */
+.cafe-cinematic-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 280px;
+  max-height: 720px;
+  overflow: hidden;
+  background: #1b120d url('../img/cafe-cinematic-hero.png') center / cover no-repeat;
+  isolation: isolate;
+}
+.cafe-cinematic-video::before {
+  content: '';
+  position: absolute;
+  inset: -4%;
+  background: inherit;
+  background-position: center;
+  background-size: cover;
+  animation: cafe-cinematic-drift 14s ease-in-out infinite alternate;
+  z-index: -2;
+}
+.cafe-cinematic-video__wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(27,18,13,.55), rgba(27,18,13,.08) 55%, rgba(27,18,13,.24));
+  mix-blend-mode: multiply;
+}
+.cafe-cinematic-video__grain {
+  position: absolute;
+  inset: 0;
+  opacity: .08;
+  background: rgba(255, 221, 168, .12);
+  pointer-events: none;
+}
+@keyframes cafe-cinematic-drift {
+  from { transform: scale(1); filter: saturate(.94) brightness(.92); }
+  to { transform: scale(1.07) translate3d(1%, -1%, 0); filter: saturate(1.08) brightness(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cafe-cinematic-video::before { animation: none; }
+}
+@media (max-width: 600px) {
+  .cafe-cinematic-video { min-height: 220px; }
+}
 ul { 
   margin: 0; 
   padding: 0;
